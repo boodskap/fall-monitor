@@ -14,7 +14,7 @@ A small radar box for the ceiling of a dry room. It looks for a person who has f
 |---|---|
 | ![The closed unit: the radar's window and the beeper's slots in the lid, and the battery pack with a bar across](docs/images/closed.png) | ![The bar turned aside and the battery pack tipped out of the case](docs/images/pack_out.png) |
 
-The case is 83 × 123 × 32 mm with the bar. It is drawn lying on its back. In use, this side faces the floor.
+The case is 84 × 123 × 32 mm with the bar. It is drawn lying on its back. In use, this side faces the floor.
 
 ## What it does
 
@@ -273,7 +273,7 @@ It is meant as a starting point that a company can take further.
 
 ## What was checked
 
-The main program compiles and links for the XIAO nRF52840. Its logic was tested on a computer against a pretend radar: falls, short falls, a silent radar, lost settings, noise on the line, power cuts and a missing receiver. In the 3D model, no parts were found to collide, closed or in several positions while the pack tips out, except that the pack shell touches its charger board slightly. The strength of the hanging parts was only simulated. The small program for the kit's own board was not compiled. The radar's messages were taken from Seeed's [protocol sheet](https://files.seeedstudio.com/wiki/mmwave-for-xiao/mr60/datasheet/Seeed_Studio_TinyFrame_Interface_Fall_detection_V1.1.pdf) and [library](https://github.com/Love4yzp/Seeed-mmWave-library), not from a real kit.
+The main program compiles and links for the XIAO nRF52840. Its logic was tested on a computer against a pretend radar: falls, short falls, a silent radar, lost settings, noise on the line, power cuts and a missing receiver. In the 3D model, no parts were found to collide, closed or in several positions while the pack tips out. The strength of the hanging parts was only simulated. The small program for the kit's own board was not compiled. The radar's messages were taken from Seeed's [protocol sheet](https://files.seeedstudio.com/wiki/mmwave-for-xiao/mr60/datasheet/Seeed_Studio_TinyFrame_Interface_Fall_detection_V1.1.pdf) and [library](https://github.com/Love4yzp/Seeed-mmWave-library), not from a real kit.
 
 ## In this repository
 
