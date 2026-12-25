@@ -1,0 +1,168 @@
+{
+ "model": "model.json",
+ "out": "../../docs/images",
+ "looks": {
+  "case": "white",
+  "lid": "white",
+  "pack": "blue",
+  "cover": "blue",
+  "lock": "grey",
+  "cell": "lipo",
+  "radio": "xiao_radio:90:y",
+  "boost": "board",
+  "charger": "pcb",
+  "kit": "#6f8f9c",
+  "buzzer": "black",
+  "plug": "black"
+ },
+ "cutaway": {
+  "turn": {
+   "x": 180
+  },
+  "cut": [
+   "case",
+   "lid",
+   "pack",
+   "cover",
+   "ceiling"
+  ],
+  "plane": {
+   "axis": "x",
+   "at": 20,
+   "remove": "+"
+  },
+  "view": [
+   1,
+   -0.37,
+   -0.3
+  ],
+  "scene": [
+   {
+    "name": "ceiling",
+    "box": [
+     110,
+     165,
+     9
+    ],
+    "at": [
+     0,
+     59.6,
+     -4.55
+    ],
+    "look": "wall"
+   }
+  ],
+  "labels": {
+   "ceiling": [
+    "Ceiling",
+    "2.2 to 3.0 m above the floor"
+   ],
+   "case": [
+    "Case",
+    "three screws hold it"
+   ],
+   "lid": [
+    "Lid",
+    "with an open window",
+    "l"
+   ],
+   "kit": [
+    "Radar kit",
+    "looks straight down"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "sends the alarm"
+   ],
+   "cell": [
+    "LiPo battery",
+    "for power cuts"
+   ],
+   "pack": [
+    "Battery pack",
+    "snaps out to charge"
+   ],
+   "lock": [
+    "Turn bar",
+    "catches the pack"
+   ]
+  },
+  "hide": [
+   "plug"
+  ]
+ },
+ "exploded": {
+  "view": [
+   0.55,
+   -1,
+   0.6
+  ],
+  "rows": [
+   "lock",
+   "lid",
+   [
+    "kit",
+    "radio",
+    "boost",
+    "buzzer",
+    "plug"
+   ],
+   "pack",
+   "charger",
+   "cell",
+   "cover",
+   "case"
+  ],
+  "labels": {
+   "lock": [
+    "Turn bar",
+    "printed"
+   ],
+   "lid": [
+    "Lid",
+    "printed"
+   ],
+   "kit": [
+    "Radar kit",
+    "Seeed MR60FDA2, 60 GHz"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262, 865 MHz"
+   ],
+   "boost": [
+    "5 V board",
+    "MT3608, set to 5.0 V"
+   ],
+   "buzzer": [
+    "Beeper board",
+    "active, low level trigger"
+   ],
+   "plug": [
+    "USB-C cable",
+    "from a phone charger"
+   ],
+   "pack": [
+    "Pack shell",
+    "printed"
+   ],
+   "charger": [
+    "Charger board",
+    "TP4056 with USB-C"
+   ],
+   "cell": [
+    "LiPo battery",
+    "103450, 1800 mAh"
+   ],
+   "cover": [
+    "Pack cover",
+    "printed"
+   ],
+   "case": [
+    "Ceiling case",
+    "printed"
+   ]
+  },
+  "gap": 12
+ }
+}

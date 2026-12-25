@@ -1,0 +1,66 @@
+{
+ "title": "Pull on the cable",
+ "format": "5.158",
+ "target": 2,
+ "maxDeflection": "3 mm",
+ "body": "case",
+ "inputs": [
+  "case.room"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dt7d11o2166136261;axis=z;parts=3iv3f,1,1 3pyn6,1,1 4jptr,1,1 4w1e5,1,1 bpv4o,1,1 gp3ep,1,0 i603r,1,1 ipcly,1,1 nk2mj,1,1 rvjac,1,1 s5nhg,1,1;3iv3f:contact=-41.4,41.4,-39,39 -2,121.2,0.4,38.8 0,24.4,8,11.2;3pyn6:contact=-41.4,41.4,-29,3 -2,121.2,67.7,80.7 0,24.4,2.2,13.3;4jptr:contact=-41.4,41.4,-31.2,5.2 -2,121.2,46.3,63.7 0,24.4,2.2,13.8;4w1e5:contact=-41.4,41.4,-41.4,41.4 -2,121.2,40.6,121.2 0,24.4,17.4,24.4;bpv4o:contact=-41.4,41.4,-17.4,32.6 -2,121.2,2.6,36.6 0,24.4,10.2,20.2;i603r:contact=-41.4,41.4,14.4,36.4 -2,121.2,48.3,69.3 0,24.4,2.2,20;ipcly:contact=-41.4,41.4,-32.2,21.8 -2,121.2,83.2,118.2 0,24.4,2.2,24.2;nk2mj:contact=-41.4,41.4,-41,41.2 -2,121.2,0.4,38.8 0,24.4,9.6,23.6;rvjac:contact=-41.4,41.4,-36.6,-19.4 -2,121.2,1.4,30.4 0,24.4,16,20.8;s5nhg:contact=-41.4,41.4,24.9,31.9 -2,121.2,69.8,95.8 0,24.4,5.1,17.1;case.room @ case.room:mm1:78 @ case.room=78;#=h2sdba",
+  "strength": "formed=",
+  "answer": "source=dt7d11o2166136261;axis=z;solid=2178670984;strength=2203869065;up=[0,0,1];asked=263189094;seconds=24",
+  "edges": "1e2bb20=x -9~-1 -39.4~39.4 middle min0:-7.25 max0:-2.75,y 15.6~23.6 0~119.2 middle min0:17.35 max0:21.85|pack_screws hole [0,0,-1] from [-7.25,17.35,0] to [-2.75,21.85,2] 0t7z-m3x4-139-qhd0-@im0s;cp9sgj=x 23~31 -39.4~39.4 middle min0:24.75 max0:29.25,y 15.6~23.6 0~119.2 middle min0:17.35 max0:21.85|pack_screws hole [0,0,-1] from [24.75,17.35,0] to [29.25,21.85,2] 0t7z-s0yb-139-zc4n-@t8lf;1gr33d7=x 25~33 24.2~39.4 middle min0:26.75 max0:31.25,y 106~114 97~119.2 middle min0:107.75 max0:112.25|bay_screw hole [0,0,-1] from [26.75,107.75,0] to [31.25,112.25,7] 0t7z-lpm3-314-@ll98"
+ },
+ "partBox": [
+  [-41.4,-2,0],
+  [41.4,121.2,24.4]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,1],
+ "loadDuration": 0,
+ "temperature": "60 °C",
+ "clamps": [
+  {
+   "name": "Pack screw 1",
+   "faces": [
+    "wire_way flat [0,0,1] from [-39.4,0,2] to [39.4,119.2,2] 0t7z-lpm3-89-@o9fr"
+   ],
+   "between": {
+    "x": ["-9 mm","-1 mm"],
+    "y": ["15.6 mm","23.6 mm"]
+   }
+  },
+  {
+   "name": "Pack screw 2",
+   "faces": [
+    "wire_way flat [0,0,1] from [-39.4,0,2] to [39.4,119.2,2] 0t7z-lpm3-89-@o9fr"
+   ],
+   "between": {
+    "x": ["23 mm","31 mm"],
+    "y": ["15.6 mm","23.6 mm"]
+   }
+  },
+  {
+   "name": "Cable screw",
+   "faces": [
+    "screw_pad flat [0,0,1] from [24.2,97,7] to [39.4,119.2,7] 0t7z-m3x4-77-5nay-@lxfq"
+   ],
+   "between": {
+    "x": ["25 mm","33 mm"],
+    "y": ["106 mm","114 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Cable pulled",
+   "faces": [
+    "tie_groove flat [0,0,-1] from [27.1,98.6,1.6] to [30.3,102.6,1.6] 0t7z-lpm3-100-@0vjq"
+   ],
+   "force": [0,0,"50 N"]
+  }
+ ]
+}

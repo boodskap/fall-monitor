@@ -1,0 +1,15 @@
+partdown 3
+part "Pack lock" {
+  material "PETG"
+  color "#4f8a96"
+  made by print(walls: 4, infill: 60)
+  or made by print(walls: 4, infill: 60), material "ASA"
+  // Bar that turns over the battery pack. If the pack's own latch lets go, the bar should still catch the pack.
+  // why: it is flat, with 2.8 mm of air over the pack, so that it can turn aside over the lid. Thinner, it would break if the pack dropped onto it
+  sketch plan on xy { bar = rect(14 mm, 30 mm, center: [0, -9.5 mm], corner: 6.9 mm) }
+  bar = extrude(plan, 5.4 mm)
+  soft = chamfer(edges(bar.top, bar.sides), 0.6 mm)
+  screw = hole(bar.top, at: [[0, 0]], d: 2.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(bar.bottom, at: [0, -9.5 mm])
+}

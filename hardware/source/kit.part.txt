@@ -1,0 +1,13 @@
+partdown 3
+part "Radar kit" {
+  bought
+  designation "Seeed MR60FDA2 60 GHz fall detection radar kit, in its own case"
+  mass 32 g
+  color "#d9dcde"
+  // rough: outline only. 54 x 35 mm is from the maker's case drawing, 22 mm from a review
+  use case = part("case.part")
+  sketch plan on xy { outline = rect(case.kit_l, case.kit_w, corner: 3 mm) }
+  body = extrude(plan, case.kit_h)
+  soft = chamfer(edges(body.top, body.sides), 0.6 mm)
+  frame foot = place(body.bottom, at: [0, 0])
+}

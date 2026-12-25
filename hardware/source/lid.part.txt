@@ -1,0 +1,41 @@
+partdown 3
+part "Lid" {
+  use case = part("case.part")
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "ASA"
+  let room = case.room
+  let width = room + 2.6 mm
+  let under = case.lid_z
+  // Flat cover over the electronics bay. It prints face down
+  sketch plan on xy(under) { outline = rect(82.8 mm, width, center: [0, 40.6 mm + width / 2]) }
+  plate = extrude(plan, 2 mm)
+  far_corners = fillet(edges(plate.back, plate.left + plate.right), 5 mm)
+  soft = chamfer(edges(plate.top, plate.sides + far_corners), 0.6 mm)
+  // Thicker beside the pack, where the bar pulls on it
+  sketch thick_plan on xy(under) { thick = rect(78 mm, 36 mm, center: [0, 59.6 mm]) }
+  thick = extrude(thick_plan, 3 mm, down: true)
+  // Window that leaves the radar's own cover free. Its two long rims hold the kit
+  // why: it is open to both ends of the kit, because the radar's antenna sits at one end and looks 60 degrees sideways
+  param rim = 2.5 mm in 1.5..5 mm "How far the rim reaches over the radar kit"
+  sketch window_plan on plate.top { window = rect(case.kit_l + 1 mm, case.kit_w - 2 * rim, center: [case.kit_x, case.kit_y], corner: 3 mm) }
+  window = cut(window_plan)
+  window_edge = chamfer(edges(plate.top, window.walls), 1.2 mm)
+  // Slots that let the beeper be heard
+  sketch sound_plan on plate.top { slots = repeat(rect(2 mm, 9 mm, corner: 0.9 mm), at: row(from: [-29 mm, 74.2 mm], to: [-13 mm, 74.2 mm], count: 5)) }
+  sound_slots = cut(sound_plan)
+  // Boss for the screw that the pack's lock turns on
+  sketch boss_plan on xy(under) { boss = circle(d: 11 mm, center: [6 mm, 47 mm]) }
+  boss = extrude(boss_plan, 7 mm, down: true)
+  // Ribs that take the pull of the bar, if the pack ever drops onto it
+  sketch across_plan on xz(-48.2 mm) { across = polygon([[-32.4 mm, under + 1 mm], [-32.4 mm, under], [-20 mm, under - 6 mm], [20 mm, under - 6 mm], [32.4 mm, under], [32.4 mm, under + 1 mm]]) }
+  rib_across = extrude(across_plan, 4.4 mm)
+  sketch along_plan on yz(3.8 mm) { along = polygon([[46 mm, under + 1 mm], [46 mm, under - 6 mm], [64 mm, under - 6 mm], [80 mm, under], [80 mm, under + 1 mm]]) }
+  rib_along = extrude(along_plan, 4.4 mm)
+  lock_pilot = hole(plate.top, at: [[6 mm, 47 mm]], d: 2.1 mm, depth: 6.8 mm)
+  screws = hole(plate.top, at: [[-36.2 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-36.2 mm, 38 mm + room], [36.2 mm, 38 mm + room]], d: 2.8 mm, countersink_d: 5 mm)
+  frame lock_seat = place(origin: [6 mm, 47 mm, under + 2 mm], z: [0, 0, 1])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(plate.top, at: [0, 62 mm])
+}

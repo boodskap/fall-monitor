@@ -1,0 +1,17 @@
+partdown 3
+part "Boost converter board" {
+  bought
+  designation "MT3608 step-up board, set to 5.0 V"
+  mass 4 g
+  color "#1f5fa8"
+  // rough: usual size of these boards, drawn from memory; sellers rarely state it
+  param x = 17.4 mm in 10..18 mm "Width"
+  param y = 36.4 mm in 20..38 mm "Length"
+  sketch plan on xy { outline = rect(x, y) }
+  board = extrude(plan, 1.6 mm)
+  sketch coil_plan on board.top { coil = rect(7 mm, 7 mm, center: [0, 3 mm]) }
+  coil = extrude(coil_plan, 4 mm)
+  sketch trimmer_plan on board.top { trimmer = rect(9.5 mm, 4.5 mm, center: [0, -7 mm]) }
+  trimmer = extrude(trimmer_plan, 10 mm)
+  frame foot = place(board.bottom, at: [0, 0])
+}
