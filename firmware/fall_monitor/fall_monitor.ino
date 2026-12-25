@@ -9,7 +9,7 @@
 #include "sensor_node.h"
 
 constexpr uint8_t PIN_TO_RADAR = D6, PIN_FROM_RADAR = D7;  // Serial1
-constexpr uint8_t PIN_BEEPER = D0;                         // a "low level trigger" board: LOW sounds it
+constexpr uint8_t PIN_BEEPER = D0;                         // a "low level trigger" board: LOW sounds it. 10 k to 3V3 keeps it quiet at start
 
 radar::Reader reader;
 fall_watch::Watch watch;

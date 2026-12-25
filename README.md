@@ -67,7 +67,7 @@ About **₹5,700** before delivery, if you have a spare phone charger and cable.
 | 2 Schottky diodes 1N5819 ([Robocraze](https://robocraze.com/products/1n5819-diode-pack-of-5), pack of 5) | 9 |
 | Resettable fuse, 750 mA hold current | 10 (est.) |
 | Active buzzer board, 3.3 to 5 V, **"low level trigger"** ([Robocraze](https://robocraze.com/products/active-buzzer-module)) | 25 |
-| 3 resistors 1 kΩ, and a 470 µF 10 V capacitor | 20 (est.) |
+| 3 resistors 1 kΩ, 1 resistor 10 kΩ, and a 470 µF 10 V capacitor | 20 (est.) |
 | Screws: 4 M2.5 × 10 mm countersunk, 3 M2.5 × 8 mm and 1 M2.5 × 12 mm pan head; 3 pan head screws 4 × 40 mm with anchors for your ceiling | 50 (est.) |
 | About 95 g of PETG filament | 115 (est.) |
 | Wire, heat-shrink tube, foam, mounting tape, 2.5 mm cable tie, cable clips, epoxy | 100 (est.) |
@@ -118,11 +118,19 @@ Also as a [PDF to print](docs/wiring_diagram.pdf).
 | 470 µF capacitor | Between VOUT+ and VOUT−, stripe to VOUT− |
 | D7 of the radar kit, through a 1 kΩ resistor | XIAO nRF52840 D7 |
 | D6 of the radar kit, through a 1 kΩ resistor | XIAO nRF52840 D6 |
-| Buzzer board VCC, GND, I/O | XIAO nRF52840 3V3, GND, D0 |
+| Buzzer board VCC, GND, I/O | XIAO nRF52840 3V3, GND, D0 (cut that pin first, see below) |
+| 10 kΩ resistor | Between XIAO nRF52840 D0 and 3V3 |
 
 The radar kit has a small board of its own inside, a XIAO **ESP32-C6**. The four wires go to that board's pads 5V, GND, D7 and D6. On D7 the radar speaks. On D6 our board tells it the height and the area to watch. The small board stays where it is. Seeed's [circuit drawing](https://files.seeedstudio.com/wiki/mmwave-for-xiao/mr60/sch/mmWave_Sensor_SCH_V1.0.pdf) shows these connections.
 
 The two diodes pass on whichever voltage is higher, so the battery takes over at once in a power cut. The 1 kΩ resistor at 5V drains an idle charger, so that a power cut is noticed quickly. Leave D1 to D5 and D8 to D10 of the nRF52840 board free of wires. Its BAT pads are underneath: solder that lead before the radio board covers them.
+
+**Cut the D0 pin before you join the two boards.** The radio board has a small button and a 10 kΩ resistor of its own on D0. Pressing that button would sound the beeper and short the pin.
+
+1. Cut the XIAO's D0 pin flush with its black strip, so that it can't enter the radio board. D0 is the first pin on the left with the USB socket at the top.
+2. Solder a wire to D0 on the XIAO itself, and leave its other end free. Then join the boards.
+3. With no battery and no USB, measure between that wire and 3V3. A meter must **not** show about 10 kΩ. If it does, the pin still touches the radio board.
+4. Only now connect the wire to the beeper's I/O, and our own 10 kΩ resistor from it to 3V3. The resistor keeps the beeper quiet while the board starts.
 
 > [!WARNING]
 > Once the 5 V wire is on the radar kit, leave the kit's own USB sockets empty. Two supplies would push against each other.
