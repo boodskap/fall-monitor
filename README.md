@@ -306,6 +306,12 @@ Readings to the home receiver are signed, so they cannot be forged without your 
 
 The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. The radar sends with low power around 60 GHz. We could not confirm from an official source that this band is free to use in India, so ask before you go beyond an experiment. Other countries have other rules.
 
+## Packaging
+
+![The open box from above, with the fall monitor and its parts in their thermocol pockets](docs/images/packaging_open.png)
+
+A snug cardboard box, 225 x 145 x 85 mm inside, with pockets cut from flat thermocol (EPS) sheets. [`packaging`](packaging) has the cutting files, full-size paper patterns and a packing guide, with notes on sending the battery. It is a design: nothing has been cut or drop-tested yet.
+
 ## To make this a product
 
 It is meant as a starting point that a company can take further.
@@ -332,6 +338,7 @@ The main program compiles and links for the XIAO nRF52840. Its logic was tested 
 | [`hardware`](hardware) | STL, 3MF and STEP files, the source of the 3D model in `source`, and the circuit board in `pcb` |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
+| [`packaging`](packaging) | Cardboard box and thermocol insert: cutting files, paper patterns and the packing guide |
 
 ## License
 
