@@ -72,9 +72,22 @@ part "Case" {
   sketch wire_plan on xz(-16 mm) { way = rect(5 mm, 3 mm, center: [-28 mm, 3.5 mm]) }
   wire_way = cut(wire_plan, depth: 25.4 mm)
 
-  // Three ceiling screws: two behind the pack, and one under the lid beside the cable
-  // why: the pull on a snagged cable goes straight into that third screw. Farther away, the floor would crack
-  pack_screws = hole(pack_bay.floor, at: [[-5 mm, 19.6 mm], [27 mm, 19.6 mm]], d: 4.5 mm)
+  // Radar kit. It lies on thin foam, face up, under the lid's window.
+  // rough: length and width are those of the maker's own case drawing, the height is from a review. Measure yours
+  param kit_l = 54 mm in 40..54 mm "Radar kit length"
+  param kit_w = 35 mm in 25..36 mm "Radar kit width"
+  param kit_h = 22 mm in 12..22 mm "Radar kit height"
+  param kit_x = -5.2 mm "Radar kit center, across"
+  let kit_y = 40.2 mm + room - kit_w / 2
+  // Four ceiling screws: two behind the pack, one under the lid beside the cable, and one beside the radar kit
+  // why: the pull on a snagged cable goes straight into the third screw. Farther away, the floor would crack
+  sketch pack_pad_plan on pack_bay.floor { pad = rect(49 mm, 24 mm, center: [13 mm, 19.6 mm]) }
+  pack_pad = extrude(pack_pad_plan, 2 mm)
+  pack_screws = hole(pack_pad.top, at: [[-5 mm, 19.6 mm], [27 mm, 19.6 mm]], d: 4.5 mm)
+  // The fourth screw holds the other corner, so that a pull on the lid can't bend the floor
+  sketch side_pad_plan on electronics_bay.floor { pad = rect(7.1 mm, 17 mm, center: [-35.95 mm, kit_y]) }
+  side_pad = extrude(side_pad_plan, 2.3 mm)
+  side_screw = hole(side_pad.top, at: [[-35.9 mm, kit_y]], d: 4 mm, countersink_d: 7 mm)
   sketch pad_plan on electronics_bay.floor { pad = rect(16.8 mm, 22.8 mm, center: [32.6 mm, 30.4 mm + room], corner: 1 mm) }
   screw_pad = extrude(pad_plan, 5 mm)
   bay_screw = hole(screw_pad.top, at: [[29 mm, 32 mm + room]], d: 4.5 mm)
@@ -94,19 +107,19 @@ part "Case" {
   low_posts = cut(low_posts_plan, depth: 3 mm)
   lid_pilots = hole(lid_posts.top, at: posts, d: 2.1 mm, depth: 11 mm)
 
-  // Fences that keep the radar kit in its place. It lies on thin foam, face up, under the lid's window.
-  // rough: length and width are those of the maker's own case drawing, the height is from a review. Measure yours
-  param kit_l = 54 mm in 40..54 mm "Radar kit length"
-  param kit_w = 35 mm in 25..36 mm "Radar kit width"
-  param kit_h = 22 mm in 12..22 mm "Radar kit height"
-  param kit_x = -5.2 mm "Radar kit center, across"
-  let kit_y = 40.2 mm + room - kit_w / 2
+  // Fences that keep the radar kit in its place
   sketch fence_plan on electronics_bay.floor {
-    left = rect(1.6 mm, kit_w - 14 mm, center: [kit_x - kit_l / 2 - 1.2 mm, kit_y])
+    // The fourth ceiling screw's pad takes the place of the left fence's middle
+    left = repeat(rect(1.6 mm, 4 mm), at: [[kit_x - kit_l / 2 - 1.2 mm, kit_y - 10.3 mm], [kit_x - kit_l / 2 - 1.2 mm, kit_y + 10.3 mm]])
     right = rect(1.6 mm, kit_w - 14 mm, center: [kit_x + kit_l / 2 + 1.2 mm, kit_y])
     low = rect(24 mm, 1.6 mm, center: [kit_x - 6 mm, kit_y - kit_w / 2 - 1.2 mm])
   }
   fence = extrude(fence_plan, 5 mm)
+  // Posts for the circuit board: four M2 x 5 mm screws, no longer. The hand-wired parts fit between them
+  let board_holes = [[29.6 mm, 43.9 mm], [-21 mm, 43.9 mm], [-35.8 mm, 76.6 mm], [35.8 mm, 76.6 mm]]
+  sketch board_posts_plan on electronics_bay.floor { posts = repeat(circle(d: 5 mm), at: board_holes) }
+  board_posts = extrude(board_posts_plan, 2.5 mm)
+  board_pilots = hole(board_posts.top, at: board_holes, d: 1.6 mm, depth: 3.8 mm)
   // Air slots: cool air comes in low at the end wall, and warm air leaves at the top
   sketch end_vents_plan on yz(-38 mm) { slots = repeat(rect(2 mm, 12 mm, corner: 0.9 mm), at: [[51 mm, 11 mm], [55 mm, 11 mm], [59 mm, 11 mm], [63 mm, 11 mm]]) }
   end_vents = cut(end_vents_plan, depth: 10 mm)

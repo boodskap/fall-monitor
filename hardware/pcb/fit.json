@@ -1,0 +1,6 @@
+{
+ "case": "../fall_monitor.step",
+ "z": 4.5,
+ "ignore": ["Controller and LoRa radio", "Buzzer board", "Boost converter board", "USB-C plug"],
+ "add": [{"name": "Plug of the charger's cable", "box": [12, 26, 7], "at": [28.7, 85, 8]}]
+}

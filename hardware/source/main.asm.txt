@@ -33,7 +33,7 @@ assembly "Fall monitor" {
   // The charger's cable comes in at the top wall and plugs into the radio board
   frame plug_at = place(origin: [28.4 mm, 69.8 mm, 11.1 mm], z: [0, 0, 1], x: [0, -1, 0])
   joint plug_in = fixed(plug_at, plug.foot, same_way: true)
-  frame boost_at = place(origin: [-13 mm, 55 mm, 2.2 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame boost_at = place(origin: [-13 mm, 56 mm, 2.2 mm], z: [0, 0, 1], x: [0, 1, 0])
   joint boost_in = fixed(boost_at, boost.foot)
   // The beeper lies under its slots in the lid
   frame buzzer_at = place(origin: [-13 mm, 74.2 mm, 2.2 mm], z: [0, 0, 1], x: [0, 1, 0])

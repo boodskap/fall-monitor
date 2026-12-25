@@ -39,7 +39,7 @@ The case is 84 × 123 × 32 mm with the bar. It is drawn lying on its back. In u
 These limits come from Seeed's data sheet and its [guide](https://wiki.seeedstudio.com/getting_started_with_mr60fda2_mmwave_kit/). It has to hang flat on the ceiling and look straight down, not on a wall.
 
 - **Measure the height from the floor to the radar's front** and set it in the program, see [Loading the programs](#loading-the-programs). A wrong height makes it miss falls.
-- **Fix it with three screws and anchors that suit your ceiling, never with tape.** Look for cables and pipes before you drill. On a false ceiling, screw into its frame and not into a loose panel. Switch off a ceiling fan before you climb up, and have somebody hold the ladder.
+- **Fix it with four screws and anchors that suit your ceiling, never with tape.** Look for cables and pipes before you drill. On a false ceiling, screw into its frame and not into a loose panel. Switch off a ceiling fan before you climb up, and have somebody hold the ladder.
 - Keep it away from ceiling fans, moving curtains and plants, large metal parts and mirrors, a second radar, and ceilings that shake.
 - Lead the cable along the ceiling and down the wall. Clip it every 30 cm, with the first clip close to the case, so that nobody can trip over it or pull at it.
 - Turn the bar over the battery pack every time. If the pack's latch lets go, the bar should still catch it.
@@ -68,10 +68,12 @@ About **₹5,700** before delivery, if you have a spare phone charger and cable.
 | Resettable fuse, 750 mA hold current | 10 (est.) |
 | Active buzzer board, 3.3 to 5 V, **"low level trigger"** ([Robocraze](https://robocraze.com/products/active-buzzer-module)) | 25 |
 | 3 resistors 1 kΩ, 1 resistor 10 kΩ, and a 470 µF 10 V capacitor | 20 (est.) |
-| Screws: 4 M2.5 × 10 mm countersunk, 3 M2.5 × 8 mm and 1 M2.5 × 12 mm pan head; 3 pan head screws 4 × 40 mm with anchors for your ceiling | 50 (est.) |
+| Screws: 4 M2.5 × 10 mm countersunk, 3 M2.5 × 8 mm and 1 M2.5 × 12 mm pan head; 3 pan head screws 4 × 40 mm and 1 countersunk screw 3.5 × 40 mm (head up to 7 mm wide), with anchors for your ceiling | 55 (est.) |
 | About 95 g of PETG filament | 115 (est.) |
 | Wire, heat-shrink tube, foam, mounting tape, 2.5 mm cable tie, cable clips, epoxy | 100 (est.) |
 | USB phone charger with a BIS mark, 5 V and 2 A, and a USB-C cable with a straight plug, long enough to reach the ceiling | have one, or 250 (est.) |
+
+These are the parts for wiring by hand. For the [circuit board](#circuit-board), its own [parts list](hardware/pcb/fabrication/fall_monitor_parts_list.csv) replaces the step-up board, the diodes, the fuse, the buzzer board, the resistors and the capacitor.
 
 Buy the **MR60FDA2**, the fall detection kit. The MR60BHA2 looks alike, but it measures breathing and does not look for falls. We saw the radar kit's price in a search result, not on the shop's own page.
 
@@ -87,7 +89,7 @@ Use PETG with 4 walls and 0.2 mm layers. Give the case 25 % infill, the lid 30 %
 | `case.stl`, `lid.stl`, `pack_lock.stl` | 1 each |
 | `pack_shell.stl`, `pack_cover.stl` | 1 each |
 
-[`fall_monitor_plate.3mf`](hardware/fall_monitor_plate.3mf) holds them all together, and [`fall_monitor.step`](hardware/fall_monitor.step) is for changing them in a CAD program. The pack is the same as in our other indoor sensors.
+[`fall_monitor_plate.3mf`](hardware/fall_monitor_plate.3mf) holds them all together, and [`fall_monitor.step`](hardware/fall_monitor.step) is for changing them in a CAD program. The pack is the same as in our other indoor sensors. **If your `case.stl` has only three holes for ceiling screws, download all files again:** the case, the pack and its cover have been made stronger since.
 
 The lid has an open window over the radar kit, so that no plastic of ours is in the beam.
 
@@ -96,10 +98,11 @@ The lid has an open window over the radar kit, so that no plastic of ours is in 
 | Sudden load | Strength compared with the load |
 |---|---|
 | 50 N (about 5 kg) of pull on the cable, on the case | about 2.6 times |
+| 20 N on the case's two far lid screws | about 2.7 times |
 | 20 N on the bar's end, about 35 times the pack's weight | about 2.6 times |
 | The same 20 N, where the bar pulls on the lid | about 2.2 times |
 
-These are computer estimates for a typical print and not physical tests. In the same simulation, a poor print broke at about half of each load. The screws and your ceiling were not part of it.
+These are computer estimates for a typical print and not physical tests. In the same simulation, a poor print broke at about half of each load. All four ceiling screws were in place, so don't leave one out. The screws and your ceiling were not part of it.
 
 ## Wiring
 
@@ -135,6 +138,47 @@ The two diodes pass on whichever voltage is higher, so the battery takes over at
 > [!WARNING]
 > Once the 5 V wire is on the radar kit, leave the kit's own USB sockets empty. Two supplies would push against each other.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The radar kit stays a kit of its own and plugs in with four wires.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+**It is not quite the same circuit as the hand wiring.** Its own MT3608 converter makes a fixed 5.0 V, so there is no screw to turn. A transistor drives a bare beeper instead of the buzzer board. A MOSFET protects against a reversed battery plug. The LoRa board's D0 is not connected, so **don't cut the XIAO's D0 pin** for this board.
+
+| File in [`hardware/pcb`](hardware/pcb) | For |
+|---|---|
+| [`fall_monitor_gerbers.zip`](hardware/pcb/fabrication/fall_monitor_gerbers.zip) | Ordering the board: 2 layers, 1.6 mm, lead-free finish |
+| [`fall_monitor_parts_list.csv`](hardware/pcb/fabrication/fall_monitor_parts_list.csv), [`fall_monitor_placement.csv`](hardware/pcb/fabrication/fall_monitor_placement.csv) | Having the small parts soldered by the board maker |
+| [`fall_monitor_assembly_drawing.pdf`](hardware/pcb/fabrication/fall_monitor_assembly_drawing.pdf), [`fall_monitor_schematic.pdf`](hardware/pcb/fabrication/fall_monitor_schematic.pdf) | Building and reviewing it |
+| `fall_monitor.kicad_pcb`, `fall_monitor.kicad_sch` | Changing it in KiCad 9 |
+
+You solder these by hand: the XIAO, the LoRa board's pins, the two sockets and the beeper. All the other parts are 0805 or larger, or have legs, but the converter U3 is small and easier for the board maker.
+
+1. Solder the small parts, then the sockets, the capacitor C6 with its stripe away from the "+", and the beeper with its plus at "+".
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Put the XIAO on with these wires through the two inner holes, plus to "+". Check that they touch nothing else, solder the 14 pins and then the two wires, and cut them all to 2 mm or less.
+3. Solder two rows of 7 pins for the LoRa board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna. With this board, never plug the LoRa board straight onto the XIAO.
+4. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. Power it from USB only, with no battery and no radar. **Measure 5.0 V between "5V" and "G" of the RADAR socket**, and load the program. Don't connect the radar if it is not between 4.8 and 5.2 V.
+6. Unplug the USB cable. Check the battery plug with a meter, plus at "+", and plug it in.
+7. Unplug the battery again before you connect the radar.
+
+| Socket | Goes to |
+|---|---|
+| BATTERY, JST PH, 2 pins: +, − | The contacts in the case's tower |
+| RADAR, JST XH, 4 pins: 5V, G, D7, D6 | 5V, GND, D7 and D6 of the radar kit's small board |
+
+Ready-made leads come in both orders of wires. Go by the names on the board and a meter, not by the colours.
+
+**In the case:** four M2 × 5 mm screws hold the board on its four posts. Longer ones come out through the back. The board takes the place of the step-up board, the buzzer and the radio in the steps below, and its beeper sits under the slots of the lid. The plug of the charger's cable then lies flat and may be up to 12 mm wide, 7 mm thick and 26 mm long.
+
+**Not confirmed:** the height of the LoRa board's sockets, the beeper's pin spacing (7.6 mm) and the pin order of the SS8550 that you buy (1 B, 2 E, 3 C). Compare them with your parts before you order.
+
 ## Loading the programs
 
 ### 1. The radar kit's own board, before you wire it
@@ -161,6 +205,8 @@ As sold, it runs a home automation program with Wi-Fi. This step replaces that w
 
 ![Inside of the case: the radar kit at the top with a ceiling screw beside it, the step-up board, the buzzer and the radio below it, the battery cell and its charger at the bottom](docs/images/inside.png)
 
+These steps are for the unit wired by hand. With the circuit board, skip step 1, and screw the board in at step 7.
+
 1. **Set the step-up board first.** Power it, and turn its small screw until a meter shows 5.0 V between VOUT+ and VOUT−. It can take many turns. Only then connect the radar.
 2. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening.
 3. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself.
@@ -170,7 +216,7 @@ As sold, it runs a home automation program with Wi-Fi. This step replaces that w
 7. Tape down the step-up board, the radio, with its USB socket toward the cable slot, and the buzzer under its slots. If a sticker covers the buzzer's hole, take it off. Lay the LoRa antenna flat along the wall beside the radio, away from the battery and not in front of the radar.
 8. Put the cable tie through the two slots beside the ceiling screw's hole, so that it runs through the groove on the back. Plug the cable into the XIAO nRF52840, lay it to the bottom of its slot, and pull the tie tight around it.
 9. Do the first two checks [below](#check-it) on a table, before you climb a ladder. Then unplug the charger and take out the pack.
-10. Hold the case against the ceiling and mark its three holes. Drill, and screw it on. The heads must be under 8 mm wide and 5 mm high, with no wire under them.
+10. Hold the case against the ceiling and mark its four holes. Drill, and screw it on. The countersunk screw goes into the hole beside the radar kit, and needs a slim screwdriver. The other three heads must be under 8 mm wide and 3 mm high, with no wire under them.
 11. Screw on the lid with the four countersunk screws. The kit's front should sit under the lid's two long rims. Then fit the bar with the 12 mm screw, just tight enough to turn it by hand.
 12. Put the pack's two tabs into the slots, press the other end in until it clicks, and turn the bar over it. **Pull gently at the case, the pack and the cable.** Nothing may move.
 13. Clip the cable to the ceiling close to the case, and plug in the charger.
@@ -266,6 +312,7 @@ It is meant as a starting point that a company can take further.
 
 - **Test first:** how many falls it catches and how many false alarms it gives in a week, with a crash test dummy or trained stunt people on mats, and never with older people. Then in real rooms with ceiling fans, furniture, pets, walking aids and more than one person. Then the backup time, the beeper's loudness, the warmth inside, the radio's range, and the ceiling mount with real loads and years of heat.
 - **Close the known gaps:** a way for the person to call for help or to cancel a false alarm, an alarm that somebody has to confirm, a warning from the platform when the unit is silent, and height and area that can be set without a new upload.
+- **Go from our board to a real one:** one board with its own certified radio module, in place of the two plug-on boards. Have the 5 V converter's layout, heat and radio noise measured.
 - **Change the hardware:** the bare radar module with its own clean 3.3 V supply on one circuit board, in place of a kit that contains a second computer. A sealed case for bathrooms (such as IP65), where many falls happen. Metal inserts for the screws, a charger made for standby use, and a flame-retardant plastic such as UL 94 V-0.
 - **Decide what it is.** A fall alarm for people at risk may count as a medical device or as a social alarm. In India, ask CDSCO how the Medical Devices Rules, 2017 class it. That can bring a quality system (ISO 13485), risk management (ISO 14971), electrical safety (IEC 60601-1) and software rules (IEC 62304). In Europe, look at the EN 50134 series for social alarms.
 - **Protect the data:** encryption on the home link, consent, and a way to delete readings. In India, look at the Digital Personal Data Protection Act, 2023.
@@ -273,7 +320,7 @@ It is meant as a starting point that a company can take further.
 
 ## What was checked
 
-The main program compiles and links for the XIAO nRF52840. Its logic was tested on a computer against a pretend radar: falls, short falls, a silent radar, lost settings, noise on the line, power cuts and a missing receiver. In the 3D model, no parts were found to collide, closed or in several positions while the pack tips out. The strength of the hanging parts was only simulated. The small program for the kit's own board was not compiled. The radar's messages were taken from Seeed's [protocol sheet](https://files.seeedstudio.com/wiki/mmwave-for-xiao/mr60/datasheet/Seeed_Studio_TinyFrame_Interface_Fall_detection_V1.1.pdf) and [library](https://github.com/Love4yzp/Seeed-mmWave-library), not from a real kit.
+The main program compiles and links for the XIAO nRF52840. Its logic was tested on a computer against a pretend radar: falls, short falls, a silent radar, lost settings, noise on the line, power cuts and a missing receiver. In the 3D model, no parts were found to collide, closed or in several positions while the pack tips out. The strength of the hanging parts was only simulated. The circuit board passes KiCad's electrical and design rule checks and fits into the 3D model, but it was never made. The small program for the kit's own board was not compiled. The radar's messages were taken from Seeed's [protocol sheet](https://files.seeedstudio.com/wiki/mmwave-for-xiao/mr60/datasheet/Seeed_Studio_TinyFrame_Interface_Fall_detection_V1.1.pdf) and [library](https://github.com/Love4yzp/Seeed-mmWave-library), not from a real kit.
 
 ## In this repository
 
@@ -282,10 +329,10 @@ The main program compiles and links for the XIAO nRF52840. Its logic was tested 
 | [`firmware/fall_monitor`](firmware/fall_monitor) | The program. `fall_monitor.ino`, `fall_watch.h` and `radar_link.h` are about the radar. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`firmware/kit_board_quiet`](firmware/kit_board_quiet) | The small program for the board inside the radar kit |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source` |
+| [`hardware`](hardware) | STL, 3MF and STEP files, the source of the 3D model in `source`, and the circuit board in `pcb` |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 
 ## License
 
-[MIT](LICENSE). The program uses [RadioLib](https://github.com/jgromes/RadioLib), which has an MIT license too.
+[MIT](LICENSE). The program uses [RadioLib](https://github.com/jgromes/RadioLib), which has an MIT license too. The 3D models of standard parts in the board's STEP file and pictures are from KiCad's library (CC BY-SA 4.0, with an exception for designs).

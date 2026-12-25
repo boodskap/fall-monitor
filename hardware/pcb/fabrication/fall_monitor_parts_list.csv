@@ -1,0 +1,21 @@
+Comment,Designator,Footprint,Manufacturer part or type,Description,Qty,LCSC part (choose and check),Fitted by
+3V active,BZ1,Buzzer_12x9.5RM7.6,"Active 3 V, 12 x 9.5 mm, pins 7.6 mm","Active buzzer 3 V, 12 mm, at most 30 mA",1,,by hand
+10uF,C1,C_0805_2012Metric,10uF X5R 10 V 0805,"Ceramic capacitor 10uF, X5R 10 V, 0805",1,,board maker or by hand
+100nF,C2,C_0805_2012Metric,100nF X7R 16 V 0805,"Ceramic capacitor 100nF, X7R 16 V, 0805",1,,board maker or by hand
+22uF,C3-C5,C_1206_3216Metric,22uF X5R 16 V 1206,"Ceramic capacitor 22uF, X5R 16 V, 1206",3,,board maker or by hand
+470uF,C6,CP_Radial_D8.0mm_P3.50mm,"470 uF 10 V, 8 mm, low impedance","Electrolytic capacitor 470 uF 10 V, 8 x 11.5 mm",1,,board maker or by hand
+SS24,D1-D3,D_SMA,SS24,"Schottky diode 40 V 2 A, SMA",3,,board maker or by hand
+1N4148W,D4,D_SOD-123,1N4148W,"Diode, SOD-123, takes the beeper coil's kick",1,,board maker or by hand
+750mA,F1,Fuse_1210_3225Metric,"Resettable fuse, hold 0.75 A, 1210","Resettable fuse 0.75 A hold, 6 V or more, 1210",1,,board maker or by hand
+BATTERY,J1,JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,B2B-PH-K-S,"JST PH socket, 2 pins, upright",1,,by hand
+RADAR,J2,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,B4B-XH-A,"JST XH socket, 4 pins, upright",1,,by hand
+10uH,L1,L_Changjiang_FNR6045S,"10 uH, 2.5 A or more, 6 x 6 mm (FNR6045S or NR6045 type)","Shielded inductor 10 uH, 2.5 A, 6 x 6 mm",1,,board maker or by hand
+AO3401A,Q1,SOT-23,AO3401A,"P-channel MOSFET, SOT-23",1,,board maker or by hand
+SS8550,Q2,SOT-23,SS8550,"PNP transistor, SOT-23, pins 1 B, 2 E, 3 C",1,,board maker or by hand
+100k,"R1,R8",R_0805_2012Metric,100k 1% 0805,"Resistor 100k, 0805",2,,board maker or by hand
+1k,"R2,R5-R7",R_0805_2012Metric,1k 1% 0805,"Resistor 1k, 0805",4,,board maker or by hand
+22k,R3,R_0805_2012Metric,22k 1% 0805,"Resistor 22k, 0805",1,,board maker or by hand
+3.0k,R4,R_0805_2012Metric,3.0k 1% 0805,"Resistor 3.0k, 0805",1,,board maker or by hand
+XIAO nRF52840,U1,XIAO_nRF52840_Pins,Seeed 102010710 (kit),"XIAO of the kit, with its pins",1,,by hand
+Wio-SX1262 (kit),U2,Wio-SX1262_FaceDown,"Two 1x7 pin headers, 2.54 mm","LoRa board of the kit, face down on two 1x7 pin headers",1,,by hand
+MT3608,U3,SOT-23-6,MT3608,"Step-up converter, SOT-23-6",1,,board maker or by hand
