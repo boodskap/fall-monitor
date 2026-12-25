@@ -15,6 +15,11 @@ radar::Reader reader;
 fall_watch::Watch watch;
 volatile bool chargerOn = false;
 
+// What was last seen. It stands above the first function, because the Arduino IDE declares them all there.
+struct News {
+  bool fallen, somebody, silent, fault, mainsOn;
+};
+
 bool chargerGives5V() { return NRF_POWER->USBREGSTATUS & POWER_USBREGSTATUS_VBUSDETECT_Msk; }
 
 // ---------- The task for the radar and the beeper ----------
@@ -78,9 +83,6 @@ void listenTask() {
 
 // ---------- What sensor_node.h asks for ----------
 
-struct News {
-  bool fallen, somebody, silent, fault, mainsOn;
-};
 News told = {}, measured = {};
 uint32_t toldAt = 0;
 bool everTold = false;
