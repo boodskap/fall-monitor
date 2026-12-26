@@ -196,12 +196,10 @@ As sold, it runs a home automation program with Wi-Fi. This step replaces that w
 
 1. In Preferences, add this board address: `https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json`
 2. In Boards Manager, install **Seeed nRF52 Boards**. In Library Manager, install **RadioLib 8.0.0**.
-3. Change the 16 numbers of `LINK_KEY` in [`config.h`](firmware/fall_monitor/config.h) to the ones in your receiver. The key in this repository is public, so anybody could pose as your sensor with it. Do not publish yours. This prints a new one, if you have Python:
-   ```sh
-   python3 -c "import secrets; print(', '.join('0x%02X' % b for b in secrets.token_bytes(16)))"
-   ```
-4. In the same file, set `MOUNT_HEIGHT_M` to the height that you measured, in metres. `WATCH_LEFT_M` and the three after it make the area smaller, for example to leave out a bed. As sold, the radar watches only 0.5 m to each side, so our program sets 1.5 m.
-5. Open [`firmware/fall_monitor`](firmware/fall_monitor), choose **Seeed XIAO nRF52840**, and upload. If the port does not appear, press the reset button twice quickly. Do the same if an upload breaks off: while the program runs, a safety timer restarts the board after two minutes without a sign of life.
+3. In [`config.h`](firmware/fall_monitor/config.h), set `MOUNT_HEIGHT_M` to the height that you measured, in metres. `WATCH_LEFT_M` and the three after it make the area smaller, for example to leave out a bed. As sold, the radar watches only 0.5 m to each side, so our program sets 1.5 m.
+4. Open [`firmware/fall_monitor`](firmware/fall_monitor), choose **Seeed XIAO nRF52840**, and upload. If the port does not appear, press the reset button twice quickly. Do the same if an upload breaks off: while the program runs, a safety timer restarts the board after two minutes without a sign of life.
+
+**Then give it the key of your home.** Until then it speaks with a key that is published in this repository, so anybody could pose as your sensor. On the receiver's page, open **Add a sensor** and press **Show the line**. With the sensor on USB, open the Serial Monitor, with line ending "New Line", send that line, and close the Serial Monitor again. You can do this now, before you close the case.
 
 ## Putting it together
 
