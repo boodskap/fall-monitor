@@ -3041,7 +3041,7 @@
 		(descr "Generic Buzzer, D12mm height 9.5mm with RM7.6mm")
 		(tags "buzzer")
 		(property "Reference" "BZ1"
-			(at -3.675 0 90)
+			(at 10.875 0 90)
 			(layer "F.SilkS")
 			(uuid "acb4319e-39a7-409f-aad6-a9832346aea2")
 			(effects
@@ -8644,7 +8644,7 @@
 		)
 	)
 	(gr_text "+"
-		(at 132.075 27 0)
+		(at 117.925 27 0)
 		(layer "F.SilkS")
 		(uuid "3834518e-a321-4ec8-816b-b42da4cdb0b4")
 		(effects
