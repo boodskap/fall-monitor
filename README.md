@@ -8,7 +8,12 @@ A small radar box for the ceiling of a dry room. It looks for a person who has f
 > - Somebody who may fall also needs a phone or a certified call button within reach, and people who look in on them.
 > - No alarm does **not** mean that all is well. Power, radio, internet or the radar can fail, and the radar can overlook a fall.
 > - **Never fall on purpose to test it, and don't ask anybody else to.** [Check it](#check-it) has harmless checks.
-> - Nothing has been printed, wired or run on real boards yet. Have someone qualified check the design, the wiring and the ceiling mount before you use it.
+> - Have someone qualified check the ceiling mount before you use it.
+
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes.
+>
+> **This product works with mains power or safety. Have a qualified person check it before use, and don't rely on it as your only protection.**
 
 | Closed | Battery pack tipped out |
 |---|---|
