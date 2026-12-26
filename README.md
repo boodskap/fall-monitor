@@ -16,6 +16,10 @@ A small radar box for the ceiling of a dry room. It looks for a person who has f
 
 The case is 84 × 123 × 32 mm with the bar. It is drawn lying on its back. In use, this side faces the floor.
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 ## What it does
 
 - **Reports a possible fall at once** as `fallen`. It also gives three short beeps every half minute, for the first five minutes.
@@ -142,9 +146,7 @@ The two diodes pass on whichever voltage is higher, so the battery takes over at
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#fall-monitor).
 
 The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The radar kit stays a kit of its own and plugs in with four wires.
 
